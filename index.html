@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmSmart AI - Your Agricultural Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #4A7C59;
+            --secondary-green: #6B9676;
+            --accent-yellow: #F4D03F;
+            --earth-brown: #8B5A2B;
+            --light-cream: #FFF8E1;
+            --soft-gray: #F5F5F5;
+            --warning-orange: #FF8C42;
+            --success-green: #2E7D32;
+            --text-dark: #2C3E2D;
+            --text-light: #6B7C6B;
+            --white: #FFFFFF;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-cream) 0%, var(--soft-gray) 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            padding: 16px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            background: white;
+            border-top: 1px solid #E5E5E5;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 12px;
+        }
+
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 12px;
+            transition: all 0.3s ease;
+            padding: 4px;
+        }
+
+        .nav-tab.active {
+            color: var(--primary-green);
+        }
+
+        .nav-tab:hover {
+            color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background: currentColor;
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 0 100px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #E5E5E5;
+            background: linear-gradient(135deg, var(--light-cream), white);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        /* Dashboard Specific */
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .welcome-card .card-header,
+        .welcome-card .card-content {
+            border: none;
+            background: transparent;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .alerts {
+            background: var(--warning-orange);
+            color: white;
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E5E5E5;
+            border-radius: var(--radius);
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--secondary-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #F1C40F;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed var(--primary-green);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            background: var(--light-cream);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--secondary-green);
+            background: #F0F8F0;
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Results Display */
+        .result-card {
+            background: linear-gradient(135deg, var(--success-green), #388E3C);
+            color: white;
+            margin: 20px 0;
+        }
+
+        .result-card .card-header,
+        .result-card .card-content {
+            background: transparent;
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .prediction-value {
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #E5E5E5;
+        }
+
+        /* Market Data */
+        .market-grid {
+            display: grid;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .market-item {
+            background: white;
+            padding: 16px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .market-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .market-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .price-change {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .price-up {
+            color: var(--success-green);
+        }
+
+        .price-down {
+            color: var(--warning-orange);
+        }
+
+        /* Community */
+        .community-post {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .post-header {
+            padding: 16px;
+            border-bottom: 1px solid #E5E5E5;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .post-content {
+            padding: 16px;
+        }
+
+        .post-actions {
+            padding: 16px;
+            border-top: 1px solid #E5E5E5;
+            display: flex;
+            gap: 16px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-green);
+        }
+
+        /* Weather Widget */
+        .weather-widget {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .weather-temp {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .weather-desc {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+            
+            .chart-container {
+                height: 250px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .nav-tabs {
+                position: static;
+                background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+                justify-content: center;
+                gap: 40px;
+                padding: 16px 0;
+            }
+            
+            .nav-tab {
+                color: white;
+                font-size: 14px;
+                flex-direction: row;
+                gap: 8px;
+            }
+            
+            .nav-tab.active {
+                color: var(--accent-yellow);
+            }
+            
+            .main-content {
+                padding-bottom: 40px;
+            }
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+        }
+
+        .dark-mode .card {
+            background: #333;
+            color: #e0e0e0;
+        }
+
+        .dark-mode .form-input {
+            background: #444;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🌱</div>
+                    <span>FarmSmart AI</span>
+                </div>
+                <div class="user-profile">
+                    <span>👨‍🌾</span>
+                    <span>Welcome, Raj</span>
+                    <button onclick="toggleDarkMode()" style="background: none; border: none; color: white; cursor: pointer; margin-left: 8px;">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <a href="#dashboard" class="nav-tab active" onclick="showPage('dashboard')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/></svg>')"></div>
+            <span>Home</span>
+        </a>
+        <a href="#yield" class="nav-tab" onclick="showPage('yield')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z\"/></svg>')"></div>
+            <span>Yield</span>
+        </a>
+        <a href="#disease" class="nav-tab" onclick="showPage('disease')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>')"></div>
+            <span>Health</span>
+        </a>
+        <a href="#irrigation" class="nav-tab" onclick="showPage('irrigation')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8z\"/></svg>')"></div>
+            <span>Water</span>
+        </a>
+        <a href="#market" class="nav-tab" onclick="showPage('market')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1z\"/></svg>')"></div>
+            <span>Market</span>
+        </a>
+        <a href="#community" class="nav-tab" onclick="showPage('community')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A3.01 3.01 0 0 0 17.14 7c-.8 0-1.54.5-1.85 1.26l-1.92 5.77c.3.84 1.04 1.47 1.93 1.47h.5l.5 1.5H18v6h2zM12.5 11.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5z\"/></svg>')"></div>
+            <span>Community</span>
+        </a>
+        <a href="#weather" class="nav-tab" onclick="showPage('weather')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z\"/></svg>')"></div>
+            <span>Weather</span>
+        </a>
+        <a href="#sustainability" class="nav-tab" onclick="showPage('sustainability')">
+            <div class="nav-icon" style="mask-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66L5.89 19h.03l2.43-6.48C8.56 12.22 8.78 12 9 12s.44.22.66.52L12.1 19h-.03l.27.99c.22.24.47.42.75.45.53.05 1.07-.22 1.32-.69L16.94 12c.21-.4.65-.6 1.09-.58.52.02 1.02.35 1.25.84l1.67-.66C19.89 9.49 18.79 8.34 17 8zM12.02 4c2.76 0 5-2.24 5-5h-2c0 1.66-1.34 3-3 3S9.02 1.66 9.02 0h-2c0 2.76 2.24 5 5 5z\"/></svg>')"></div>
+            <span>Eco</span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <div class="welcome-card card">
+                    <div class="card-header">
+                        <h2 class="card-title">Good Morning, Raj! 🌅</h2>
+                    </div>
+                    <div class="card-content">
+                        <p>Today is a great day for farming. Check your alerts and recommendations below.</p>
+                    </div>
+                </div>
+
+                <div class="alerts">
+                    <h3 style="margin-bottom: 12px;">🚨 Active Alerts</h3>
+                    <div class="alert-item">
+                        <span>⚠️</span>
+                        <div>
+                            <strong>Weather Alert:</strong> Heavy rain expected tomorrow. Plan your irrigation accordingly.
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <span>🐛</span>
+                        <div>
+                            <strong>Pest Warning:</strong> Aphid activity detected in wheat field section A.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Farm Health Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4.2T</div>
+                        <div class="stat-label">Predicted Yield</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">68%</div>
+                        <div class="stat-label">Soil Moisture</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">₹2,340</div>
+                        <div class="stat-label">Today's Prices</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Farm Overview</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <div style="text-align: center; color: var(--text-light);">
+                                📈 Yield Trend Chart<br>
+                                <small>Interactive chart showing crop performance over time</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crop Yield Prediction Page -->
+            <div id="yield" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📈 Crop Yield Prediction</h2>
+                    </div>
+                    <div class="card-content">
+                        <form>
+                            <div class="form-group">
+                                <label class="form-label">Crop Type</label>
+                                <select class="form-input">
+                                    <option>Select Crop</option>
+                                    <option>Wheat</option>
+                                    <option>Rice</option>
+                                    <option>Corn</option>
+                                    <option>Cotton</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Farm Area (Acres)</label>
+                                <input type="number" class="form-input" placeholder="e.g., 10" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Soil Type</label>
+                                <select class="form-input">
+                                    <option>Select Soil Type</option>
+                                    <option>Clay</option>
+                                    <option>Sandy</option>
+                                    <option>Loamy</option>
+                                    <option>Silty</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn">🔮 Predict Yield</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="result-card card">
+                    <div class="card-header">
+                        <h3 class="card-title">🎯 Prediction Results</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="prediction-value">4.2 Tons/Acre</div>
+                        <p style="text-align: center; margin-bottom: 20px;">Expected yield for your wheat crop</p>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 16px; border-radius: 8px;">
+                            <h4>💡 Recommendations:</h4>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Increase nitrogen fertilizer by 15%</li>
+                                <li>Monitor soil moisture levels closely</li>
+                                <li>Consider pest control measures in 2 weeks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disease Detection Page -->
+            <div id="disease" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🔬 Disease Detection</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="upload-area" onclick="document.getElementById('crop-image').click()">
+                            <div class="upload-icon">📷</div>
+                            <h3>Upload Crop Image</h3>
+                            <p>Take a clear photo of affected leaves or crops</p>
+                            <input type="file" id="crop-image" accept="image/*" style="display: none;" />
+                        </div>
+                        <button class="btn mt-20">🔍 Analyze Image</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📋 Detection Results</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                            <div style="width: 100px; height: 100px; background: var(--soft-gray); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                🍃
+                            </div>
+                            <div>
+                                <h4 style="color: var(--warning-orange);">Leaf Blight Detected</h4>
+                                <p><strong>Severity:</strong> Medium (68% confidence)</p>
+                                <p><strong>Crop:</strong> Wheat</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-cream); padding: 16px; border-radius: 8px;">
+                            <h4>🏥 Treatment Recommendations:</h4>
+                            <div style="margin-top: 12px;">
+                                <button class="btn btn-secondary" style="margin-right: 8px;">Chemical Treatment</button>
+                                <button class="btn">Organic Treatment</button>
+                            </div>
+                            <ul style="margin-top: 16px; margin-left: 20px;">
+                                <li>Apply copper-based fungicide immediately</li>
+                                <li>Remove affected leaves and destroy them</li>
+                                <li>Improve air circulation between plants</li>
+                                <li>Reduce watering frequency</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📚 Disease History</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="padding: 12px; border-left: 4px solid var(--success-green); margin-bottom: 12px; background: var(--light-cream);">
+                            <strong>Sept 20, 2025:</strong> Powdery Mildew - Treated Successfully ✅
+                        </div>
+                        <div style="padding: 12px; border-left: 4px solid var(--warning-orange); margin-bottom: 12px; background: #FFF3E0;">
+                            <strong>Sept 15, 2025:</strong> Aphid Infestation - Under Treatment ⚠️
+                        </div>
+                        <div style="padding: 12px; border-left: 4px solid var(--success-green); background: var(--light-cream);">
+                            <strong>Sept 10, 2025:</strong> Rust Disease - Treated Successfully ✅
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Irrigation Recommendation Page -->
+            <div id="irrigation" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">💧 Smart Irrigation</h2>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+                            <button class="btn" onclick="toggleIrrigationMode('manual')">Manual Input</button>
+                            <button class="btn btn-secondary" onclick="toggleIrrigationMode('iot')">IoT Sensors</button>
+                        </div>
+
+                        <div id="manual-irrigation">
+                            <div class="form-group">
+                                <label class="form-label">Current Soil Moisture (%)</label>
+                                <input type="range" min="0" max="100" value="68" class="form-input" 
+                                       style="height: 8px; background: linear-gradient(to right, var(--warning-orange) 0%, var(--accent-yellow) 50%, var(--success-green) 100%);" />
+                                <div style="text-align: center; font-size: 24px; font-weight: bold; color: var(--primary-green);">68%</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Field Section</label>
+                                <select class="form-input">
+                                    <option>Field A - Wheat</option>
+                                    <option>Field B - Rice</option>
+                                    <option>Field C - Corn</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card card">
+                    <div class="card-header">
+                        <h3 class="card-title">💡 Irrigation Recommendation</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 32px; font-weight: bold;">450L</div>
+                                <div style="color: rgba(255,255,255,0.8);">Water Amount</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 32px; font-weight: bold;">6 AM</div>
+                                <div style="color: rgba(255,255,255,0.8);">Best Time</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 32px; font-weight: bold;">3 Days</div>
+                                <div style="color: rgba(255,255,255,0.8);">Frequency</div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 16px; border-radius: 8px;">
+                            <h4>📅 Irrigation Schedule:</h4>
+                            <div style="margin-top: 12px;">
+                                <div style="padding: 8px; margin: 4px 0; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                                    <strong>Tomorrow 6:00 AM:</strong> 450L for Field A
+                                </div>
+                                <div style="padding: 8px; margin: 4px 0; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                                    <strong>Sept 30, 6:00 AM:</strong> 380L for Field A
+                                </div>
+                                <div style="padding: 8px; margin: 4px 0; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                                    <strong>Oct 3, 6:00 AM:</strong> 420L for Field A
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn" style="width: 100%; margin-top: 16px; background: rgba(255,255,255,0.2); border: 2px solid white;">
+                            🚰 Start Irrigation Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Updates Page -->
+            <div id="market" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📊 Market Prices</h2>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" style="padding: 8px 16px;">All Crops</button>
+                            <button class="btn" style="padding: 8px 16px; background: transparent; border: 2px solid var(--primary-green); color: var(--primary-green);">Wheat</button>
+                            <button class="btn" style="padding: 8px 16px; background: transparent; border: 2px solid var(--primary-green); color: var(--primary-green);">Rice</button>
+                            <button class="btn" style="padding: 8px 16px; background: transparent; border: 2px solid var(--primary-green); color: var(--primary-green);">Cotton</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select class="form-input">
+                                <option>Select Region - Uttar Pradesh</option>
+                                <option>Mumbai APMC</option>
+                                <option>Delhi Mandi</option>
+                                <option>Kolkata Market</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="market-grid">
+                    <div class="market-item">
+                        <div>
+                            <div class="market-name">Wheat (Per Quintal)</div>
+                            <div class="price-change price-up">↗ +₹45 (2.1%)</div>
+                        </div>
+                        <div>
+                            <div class="market-price">₹2,340</div>
+                        </div>
+                    </div>
+                    
+                    <div class="market-item">
+                        <div>
+                            <div class="market-name">Rice (Per Quintal)</div>
+                            <div class="price-change price-down">↘ -₹23 (0.8%)</div>
+                        </div>
+                        <div>
+                            <div class="market-price">₹2,890</div>
+                        </div>
+                    </div>
+                    
+                    <div class="market-item">
+                        <div>
+                            <div class="market-name">Cotton (Per Quintal)</div>
+                            <div class="price-change price-up">↗ +₹120 (2.8%)</div>
+                        </div>
+                        <div>
+                            <div class="market-price">₹4,420</div>
+                        </div>
+                    </div>
+                    
+                    <div class="market-item">
+                        <div>
+                            <div class="market-name">Corn (Per Quintal)</div>
+                            <div class="price-change price-up">↗ +₹15 (0.9%)</div>
+                        </div>
+                        <div>
+                            <div class="market-price">₹1,675</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📈 Price Trends</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <div style="text-align: center; color: var(--text-light);">
+                                📊 Price Chart<br>
+                                <small>7-day price trend for selected crops</small>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-cream); padding: 16px; border-radius: 8px; margin-top: 16px;">
+                            <h4>💰 Profit Analysis:</h4>
+                            <p>Based on current prices and your predicted yield:</p>
+                            <ul style="margin-left: 20px; margin-top: 8px;">
+                                <li><strong>Wheat:</strong> Expected profit: ₹45,600 per acre</li>
+                                <li><strong>Best selling time:</strong> Next week (price increase predicted)</li>
+                                <li><strong>Market recommendation:</strong> Hold for 5-7 days</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Support Page -->
+            <div id="community" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">👥 Farmer Community</h2>
+                    </div>
+                    <div class="card-content">
+                        <button class="btn" style="width: 100%; margin-bottom: 20px;">➕ Ask Question</button>
+                        
+                        <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 14px;">All Posts</button>
+                            <button class="btn" style="padding: 6px 12px; font-size: 14px; background: transparent; border: 2px solid var(--primary-green); color: var(--primary-green);">Diseases</button>
+                            <button class="btn" style="padding: 6px 12px; font-size: 14px; background: transparent; border: 2px solid var(--primary-green); color: var(--primary-green);">Irrigation</button>
+                            <button class="btn" style="padding: 6px 12px; font-size: 14px; background: transparent; border: 2px solid var(--primary-green); color: var(--primary-green);">Seeds</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="community-post">
+                    <div class="post-header">
+                        <div class="user-avatar">RK</div>
+                        <div>
+                            <div style="font-weight: 600;">Ravi Kumar</div>
+                            <div style="font-size: 14px; color: var(--text-light);">2 hours ago • Wheat Farming</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h4>Yellow spots appearing on wheat leaves - need help!</h4>
+                        <p>I've noticed yellow spots on my wheat crop leaves. The spots are small and circular. Has anyone faced this issue? What treatment worked for you?</p>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn">
+                            <span>👍</span> 12 Helpful
+                        </button>
+                        <button class="action-btn">
+                            <span>💬</span> 5 Replies
+                        </button>
+                        <button class="action-btn">
+                            <span>📤</span> Share
+                        </button>
+                    </div>
+                </div>
+
+                <div class="community-post">
+                    <div class="post-header">
+                        <div class="user-avatar">SM</div>
+                        <div>
+                            <div style="font-weight: 600;">Suresh Mehta</div>
+                            <div style="font-size: 14px; color: var(--text-light);">5 hours ago • Rice Farming</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h4>✅ Solved: Brown Plant Hopper control in rice</h4>
+                        <p>Thanks to everyone who helped! The neem oil spray worked perfectly. Applied it early morning for 3 days and the hoppers are completely gone. Sharing before/after photos.</p>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn">
+                            <span>👍</span> 28 Helpful
+                        </button>
+                        <button class="action-btn">
+                            <span>💬</span> 15 Replies
+                        </button>
+                        <button class="action-btn">
+                            <span>📤</span> Share
+                        </button>
+                    </div>
+                </div>
+
+                <div class="community-post">
+                    <div class="post-header">
+                        <div class="user-avatar">PG</div>
+                        <div>
+                            <div style="font-weight: 600;">Priya Gupta</div>
+                            <div style="font-size: 14px; color: var(--text-light);">1 day ago • Organic Farming</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h4>Best organic fertilizer combination for tomatoes?</h4>
+                        <p>Planning to switch to organic farming next season. Looking for proven organic fertilizer combinations that work well for tomatoes in our region.</p>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn">
+                            <span>👍</span> 8 Helpful
+                        </button>
+                        <button class="action-btn">
+                            <span>💬</span> 12 Replies
+                        </button>
+                        <button class="action-btn">
+                            <span>📤</span> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather & Forecast Page -->
+            <div id="weather" class="page">
+                <div class="card weather-widget">
+                    <div class="card-content">
+                        <h2 style="margin-bottom: 16px;">🌤️ Today's Weather</h2>
+                        <div class="weather-temp">28°C</div>
+                        <div class="weather-desc">Partly Cloudy</div>
+                        <div style="display: flex; justify-content: space-around; margin-top: 20px; font-size: 14px;">
+                            <div>💨 Wind: 12 km/h</div>
+                            <div>💧 Humidity: 65%</div>
+                            <div>🌅 UV Index: 6</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📅 7-Day Forecast</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: grid; gap: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--light-cream); border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: 600;">Tomorrow</div>
+                                    <div style="font-size: 14px; color: var(--text-light);">Sept 28</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div>🌧️</div>
+                                    <div style="font-size: 12px;">80% Rain</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-weight: 600;">26°C / 32°C</div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--soft-gray); border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: 600;">Sunday</div>
+                                    <div style="font-size: 14px; color: var(--text-light);">Sept 29</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div>⛅</div>
+                                    <div style="font-size: 12px;">20% Rain</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-weight: 600;">24°C / 30°C</div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--soft-gray); border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: 600;">Monday</div>
+                                    <div style="font-size: 14px; color: var(--text-light);">Sept 30</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div>☀️</div>
+                                    <div style="font-size: 12px;">5% Rain</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-weight: 600;">25°C / 33°C</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Market Forecast</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="background: var(--light-cream); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                            <h4>🌾 Crop-Specific Trends:</h4>
+                            <div style="margin-top: 12px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span><strong>Wheat:</strong> Prices expected to rise</span>
+                                    <span style="color: var(--success-green); font-weight: bold;">↗ +5.2%</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span><strong>Rice:</strong> Stable market conditions</span>
+                                    <span style="color: var(--text-light); font-weight: bold;">→ +0.5%</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span><strong>Cotton:</strong> High demand expected</span>
+                                    <span style="color: var(--success-green); font-weight: bold;">↗ +8.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #E3F2FD; padding: 16px; border-radius: 8px; border-left: 4px solid #2196F3;">
+                            <h4>⚡ Weather Impact Alert:</h4>
+                            <p style="margin-top: 8px;">Expected rainfall tomorrow may delay harvesting in some regions. Wheat prices might see a temporary spike of 2-3% due to supply constraints.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sustainability & Pest Control Page -->
+            <div id="sustainability" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🌱 Eco-Friendly Farming</h2>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                            <div style="text-align: center; padding: 16px; background: var(--light-cream); border-radius: 8px;">
+                                <div style="font-size: 32px;">🌿</div>
+                                <div style="font-weight: 600; margin: 8px 0;">Organic</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Pest Control</div>
+                            </div>
+                            <div style="text-align: center; padding: 16px; background: var(--light-cream); border-radius: 8px;">
+                                <div style="font-size: 32px;">💧</div>
+                                <div style="font-weight: 600; margin: 8px 0;">Water</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Conservation</div>
+                            </div>
+                            <div style="text-align: center; padding: 16px; background: var(--light-cream); border-radius: 8px;">
+                                <div style="font-size: 32px;">🌱</div>
+                                <div style="font-weight: 600; margin: 8px 0;">Soil</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Health</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🐛 AI Pest Control Advice</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="background: var(--light-cream); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                            <h4>🎯 Current Pest Threats:</h4>
+                            <div style="margin-top: 12px;">
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <span style="background: var(--warning-orange); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span>
+                                    <span><strong>Aphids</strong> - Active in wheat fields</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <span style="background: var(--accent-yellow); color: var(--text-dark); padding: 4px 8px; border-radius: 4px; font-size: 12px;">MEDIUM</span>
+                                    <span><strong>Cutworms</strong> - Risk in rice paddies</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span style="background: var(--success-green); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">LOW</span>
+                                    <span><strong>Bollworms</strong> - Minimal activity</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #E8F5E8; padding: 16px; border-radius: 8px; border-left: 4px solid var(--success-green);">
+                            <h4>🌿 Organic Solutions:</h4>
+                            <ul style="margin-left: 20px; margin-top: 8px;">
+                                <li><strong>Neem Oil Spray:</strong> Effective against aphids, apply early morning</li>
+                                <li><strong>Beneficial Insects:</strong> Release ladybugs to control aphid population</li>
+                                <li><strong>Companion Planting:</strong> Marigolds to naturally repel pests</li>
+                                <li><strong>Sticky Traps:</strong> Yellow traps for flying insects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🧪 Smart Fertilizer Guide</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="display: grid; gap: 16px;">
+                            <div style="background: var(--light-cream); padding: 16px; border-radius: 8px;">
+                                <h4>📊 Soil Analysis Results:</h4>
+                                <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 20px; font-weight: bold; color: var(--success-green);">7.2</div>
+                                        <div style="font-size: 14px;">pH Level</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 20px; font-weight: bold; color: var(--warning-orange);">0.8%</div>
+                                        <div style="font-size: 14px;">Nitrogen</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 20px; font-weight: bold; color: var(--success-green);">45ppm</div>
+                                        <div style="font-size: 14px;">Phosphorus</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #FFF3E0; padding: 16px; border-radius: 8px; border-left: 4px solid var(--accent-yellow);">
+                                <h4>💡 AI Recommendations:</h4>
+                                <ul style="margin-left: 20px; margin-top: 8px;">
+                                    <li>Increase nitrogen content by 15% using organic compost</li>
+                                    <li>Apply bio-fertilizer every 2 weeks during growing season</li>
+                                    <li>Use crop rotation: legumes next season to fix nitrogen</li>
+                                    <li>Add 200kg vermicompost per acre before sowing</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <button class="btn" style="width: 100%; margin-top: 20px;">
+                            📱 Schedule Fertilizer Application
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🌍 Sustainability Score</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="font-size: 48px; font-weight: bold; color: var(--success-green);">85/100</div>
+                            <div style="font-size: 18px; color: var(--text-light);">Excellent Sustainability Rating</div>
+                        </div>
+                        
+                        <div style="display: grid; gap: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>🌿 Organic Practices</span>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 100px; height: 8px; background: #E0E0E0; border-radius: 4px;">
+                                        <div style="width: 90%; height: 100%; background: var(--success-green); border-radius: 4px;"></div>
+                                    </div>
+                                    <span style="font-weight: bold;">90%</span>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>💧 Water Efficiency</span>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 100px; height: 8px; background: #E0E0E0; border-radius: 4px;">
+                                        <div style="width: 75%; height: 100%; background: var(--accent-yellow); border-radius: 4px;"></div>
+                                    </div>
+                                    <span style="font-weight: bold;">75%</span>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>🌱 Soil Health</span>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="width: 100px; height: 8px; background: #E0E0E0; border-radius: 4px;">
+                                        <div style="width: 88%; height: 100%; background: var(--success-green); border-radius: 4px;"></div>
+                                    </div>
+                                    <span style="font-weight: bold;">88%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-cream); padding: 16px; border-radius: 8px; margin-top: 20px;">
+                            <h4>🏆 Achievements:</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                                <span style="background: var(--success-green); color: white; padding: 4px 12px; border-radius: 16px; font-size: 12px;">🌿 Organic Certified</span>
+                                <span style="background: var(--primary-green); color: white; padding: 4px 12px; border-radius: 16px; font-size: 12px;">💧 Water Saver</span>
+                                <span style="background: var(--accent-yellow); color: var(--text-dark); padding: 4px 12px; border-radius: 16px; font-size: 12px;">🌱 Soil Guardian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Remove active class from all nav tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.closest('.nav-tab').classList.add('active');
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // Load dark mode preference
+        window.addEventListener('load', () => {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+            }
+        });
+
+        // Irrigation mode toggle
+        function toggleIrrigationMode(mode) {
+            const manualDiv = document.getElementById('manual-irrigation');
+            if (mode === 'manual') {
+                manualDiv.style.display = 'block';
+                // Update button states
+                event.target.classList.add('btn');
+                event.target.classList.remove('btn-secondary');
+            } else {
+                manualDiv.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: var(--light-cream); border-radius: 8px;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">📡</div>
+                        <h3>IoT Sensors Connected</h3>
+                        <p>Receiving real-time soil moisture data from 8 sensors across your fields.</p>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px;">
+                            <div style="background: white; padding: 16px; border-radius: 8px;">
+                                <div style="font-weight: bold;">Field A</div>
+                                <div style="font-size: 24px; color: var(--primary-green);">68%</div>
+                            </div>
+                            <div style="background: white; padding: 16px; border-radius: 8px;">
+                                <div style="font-weight: bold;">Field B</div>
+                                <div style="font-size: 24px; color: var(--warning-orange);">45%</div>
+                            </div>
+                            <div style="background: white; padding: 16px; border-radius: 8px;">
+                                <div style="font-weight: bold;">Field C</div>
+                                <div style="font-size: 24px; color: var(--success-green);">72%</div>
+                            </div>
+                            <div style="background: white; padding: 16px; border-radius: 8px;">
+                                <div style="font-weight: bold;">Field D</div>
+                                <div style="font-size: 24px; color: var(--primary-green);">61%</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Add click event listeners for all nav tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('href').substring(1);
+                    showPage(pageId);
+                });
+            });
+        });
+
+        // Simulate file upload functionality
+        document.getElementById('crop-image').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const uploadArea = document.querySelector('.upload-area');
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">✅</div>
+                    <h3>Image Uploaded Successfully!</h3>
+                    <p>${e.target.files[0].name}</p>
+                `;
+                uploadArea.style.borderColor = 'var(--success-green)';
+                uploadArea.style.background = '#E8F5E8';
+            }
+        });
+
+        // Add some interactive feedback
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!this.classList.contains('nav-tab')) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+
+        // Simulate real-time updates (optional)
+        setInterval(() => {
+            const statValues = document.querySelectorAll('.stat-value');
+            if (statValues.length > 0) {
+                // Simulate small changes in stats
+                const moistureElement = statValues[2]; // Soil moisture
+                if (moistureElement && moistureElement.textContent.includes('%')) {
+                    const currentValue = parseInt(moistureElement.textContent);
+                    const newValue = currentValue + (Math.random() > 0.5 ? 1 : -1);
+                    if (newValue >= 40 && newValue <= 90) {
+                        moistureElement.textContent = newValue + '%';
+                    }
+                }
+            }
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>
